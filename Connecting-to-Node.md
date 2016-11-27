@@ -4,6 +4,8 @@ When you're connecting to node, there are two things to keep in mind:
 2. if you run `node --inspect --debug-brk` to pause on the first line, you'll need to call `Runtime.runIfWaitingForDebugger` to resume the debugger when the connection is made
 
 ```js
+const CDP = require('chrome-remote-interface');
+
 /*
   - startup logic
   - resume node process if it's waiting on the debugger
