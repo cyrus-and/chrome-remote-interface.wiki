@@ -16,3 +16,5 @@ CDP((client) => {
     console.error(err);
 });
 ```
+
+- [V8 protocol](https://chromedevtools.github.io/debugger-protocol-viewer/v8/)
