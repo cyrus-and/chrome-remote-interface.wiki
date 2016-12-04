@@ -17,6 +17,8 @@ Each recipe must be placed in a separate Markdown file identified by a meaningfu
 const CDP = require('chrome-remote-interface');
 
 {implementation}
+
+- {optional external reference}...
 ```
 </pre>
 
