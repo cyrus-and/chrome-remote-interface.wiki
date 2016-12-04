@@ -4,7 +4,7 @@ Create a new tab, attach to it (injecting some JavaScript code) and close it.
 const CDP = require('chrome-remote-interface');
 
 CDP.New().then((tab) => {
-    return CDP({chooseTab: tab});
+    return CDP({tab: tab});
 }).then((client) => {
     return client.Runtime.evaluate({
         expression: 'alert("Closing this tab...")'
