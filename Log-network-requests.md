@@ -19,3 +19,7 @@ CDP((client) => {
     console.error(err);
 });
 ```
+
+- [Network.requestWillBeSent](https://chromedevtools.github.io/debugger-protocol-viewer/tot/Network/#event-requestWillBeSent)
+- [Page.loadEventFired](https://chromedevtools.github.io/debugger-protocol-viewer/tot/Page/#event-loadEventFired)
+- [Page.navigate](https://chromedevtools.github.io/debugger-protocol-viewer/tot/Page/#method-navigate)
