@@ -25,3 +25,5 @@ CDP((client) => {
     console.error(err);
 });
 ```
+
+- [Input.dispatchMouseEvent](https://chromedevtools.github.io/debugger-protocol-viewer/tot/Input/#method-dispatchMouseEvent)
