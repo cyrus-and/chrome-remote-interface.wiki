@@ -15,5 +15,4 @@ CDP.New().then((tab) => {
 }).catch((err) => {
     console.error(err);
 });
-
 ```
