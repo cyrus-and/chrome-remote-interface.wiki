@@ -17,8 +17,7 @@ CDP(async (client) => {
     });
     // enable events then start!
     try {
-        await Network.enable();
-        await Page.enable();
+        await Promise.all([Network.enable(), Page.enable()]);
         await Page.navigate({url: 'https://github.com'});
     } catch (err) {
         console.error(err);
