@@ -12,17 +12,15 @@ CDP(async (client) => {
     Network.requestWillBeSent((params) => {
         console.log(params.request.url);
     });
-    Page.loadEventFired(() => {
-        client.close();
-    });
     // enable events then start!
     try {
         await Promise.all([Network.enable(), Page.enable()]);
         await Page.navigate({url: 'https://github.com'});
+        await Page.loadEventFired();
     } catch (err) {
         console.error(err);
-        client.close();
     }
+    await client.close();
 }).on('error', (err) => {
     // cannot connect to the remote endpoint
     console.error(err);
