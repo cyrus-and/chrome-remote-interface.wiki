@@ -17,9 +17,9 @@ Each recipe must be placed in a separate Markdown file identified by a meaningfu
 const CDP = require('chrome-remote-interface');
 
 {implementation}
+```
 
 - {optional external reference}...
-```
 </pre>
 
 The code must be able to run as is, that is, it must provide any additional requires and must not rely on external files. Also, it must be valid according to ESLint (find the `.eslintrc` file in the root of the repository).
