@@ -23,3 +23,10 @@ CDP(async (client) => {
 
 - [Page.captureScreenshot](https://chromedevtools.github.io/debugger-protocol-viewer/tot/Page/#method-captureScreenshot)
 - [Page.printToPDF](https://chromedevtools.github.io/debugger-protocol-viewer/tot/Page/#method-printToPDF)
+
+
+--------------------
+
+Take a full page screenshot.
+
+See writeup and code here: https://medium.com/@dschnr/using-headless-chrome-as-an-automated-screenshot-tool-4b07dffba79a?1
