@@ -22,6 +22,4 @@ const CDP = require('chrome-remote-interface');
 - {optional external reference}...
 </pre>
 
-The code must be able to run as is, that is, it must provide any additional requires and must not rely on external files. Also, it must be valid according to ESLint (find the `.eslintrc` file in the root of the repository).
-
-[`.eslintrc`]: https://github.com/cyrus-and/chrome-remote-interface/blob/master/.eslintrc.json
+The code must be able to run as is, that is, it must provide any additional requires and must not rely on external files.
