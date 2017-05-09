@@ -4,7 +4,7 @@ This warning page is *modal* and requires user action which cannot happen in hea
 const CDP = require('chrome-remote-interface');
 
 CDP(async (client) => {
-    const {Network, Page, Security} = client;
+    const {Page, Security} = client;
     // ignore all the certificate errors
     Security.certificateError(({eventId}) => {
         Security.handleCertificateError({
@@ -20,6 +20,7 @@ CDP(async (client) => {
         // load the URL as usual
         await Page.navigate({url: 'https://93.184.216.34'}); // example.com
         await Page.loadEventFired();
+        console.log('Finished!');
     } catch (err) {
         console.error(err);
     } finally {
