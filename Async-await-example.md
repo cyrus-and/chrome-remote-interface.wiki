@@ -5,24 +5,28 @@ The main [example][1] but using the brand new `async`/`await` primitives (since 
 ```js
 const CDP = require('chrome-remote-interface');
 
-CDP(async (client) => {
-    // extract domains
-    const {Network, Page} = client;
-    // setup handlers
-    Network.requestWillBeSent((params) => {
-        console.log(params.request.url);
-    });
-    // enable events then start!
+async function example() {
     try {
+        // connect to endpoint
+        var client = await CDP();
+        // extract domains
+        const {Network, Page} = client;
+        // setup handlers
+        Network.requestWillBeSent((params) => {
+            console.log(params.request.url);
+        });
+        // enable events then start!
         await Promise.all([Network.enable(), Page.enable()]);
         await Page.navigate({url: 'https://github.com'});
         await Page.loadEventFired();
     } catch (err) {
         console.error(err);
+    } finally {
+        if (client) {
+            await client.close();
+        }
     }
-    await client.close();
-}).on('error', (err) => {
-    // cannot connect to the remote endpoint
-    console.error(err);
-});
+}
+
+example();
 ```
