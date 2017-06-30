@@ -10,9 +10,7 @@ CDP((client) => {
     Network.requestWillBeSent((params) => {
         console.log(params.request.url);
     });
-    Page.loadEventFired(() => {
-        client.close();
-    });
+
     // enable events then start!
     Page.enable()
     .then(() => {
