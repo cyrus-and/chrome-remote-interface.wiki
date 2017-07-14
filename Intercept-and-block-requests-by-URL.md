@@ -11,7 +11,7 @@ function shallNotPass(request) {
     return pathname.match(/\.(css|png|svg)$/);
 }
 
-CDP(async (client) => {
+CDP({remote: true}, async (client) => {
     const {Network, Page} = client;
     // catch request
     Network.requestIntercepted(({interceptionId, request}) => {
@@ -29,7 +29,7 @@ CDP(async (client) => {
         await Network.enable();
         await Page.enable();
         // enable request interception
-        await Network.enableRequestInterception({enabled: true});
+        await Network.setRequestInterceptionEnabled({enabled: true});
         // disable cache
         await Network.setCacheDisabled({cacheDisabled: true});
         // navigate to URL and wait for termination
