@@ -3,7 +3,7 @@ To dump the html of whole page after the whole page completely loaded. This is n
 ```js
 const CDP = require('chrome-remote-interface');
 
-function dumpOuterHtml(runtime) {
+function dumpHtml(runtime) {
   return runtime.evaluate({
     expression: 'document.documentElement.outerHTML'
   }).then((result) => {
@@ -18,10 +18,11 @@ CDP(async(client) => {
   try {
     await Network.enable();
     await Page.enable();
-    await Page.navigate({ url: 'https://github.com' });
+    await Network.setCacheDisabled({ cacheDisabled: true })
+    await Page.navigate({ url: 'https://www.linkedin.com/in/liujinyu/' });
     await Page.loadEventFired();
 
-    const result = await dumpOuterHtml(Runtime)
+    const result = await dumpHtml(Runtime)
     console.log(result)
 
   } catch (err) {
