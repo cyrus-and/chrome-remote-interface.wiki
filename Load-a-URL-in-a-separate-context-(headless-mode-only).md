@@ -4,8 +4,14 @@ Run the usual example code in a new disposable tab in a separated context (think
 const CDP = require('chrome-remote-interface');
 
 async function doInNewContext(action) {
+    // fetch the browser version (since Chrome 62 the browser target URL is
+    // generated at runtime and can be obtained via the '/json/version'
+    // endpoint, fallback to '/devtools/browser' if not present)
+    const {webSocketDebuggerUrl} = await CDP.Version();
     // connect to the DevTools special target
-    const browser = await CDP({target: 'ws://localhost:9222/devtools/browser'});
+    const browser = await CDP({
+        target: webSocketDebuggerUrl || 'ws://localhost:9222/devtools/browser'
+    });
     // create a new context
     const {Target} = browser;
     const {browserContextId} = await Target.createBrowserContext();
