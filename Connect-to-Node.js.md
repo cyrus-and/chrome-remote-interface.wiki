@@ -5,13 +5,20 @@ Run Node.js with `node --inspect=9222 --debug-brk script.js` in order to be able
 ```js
 const CDP = require('chrome-remote-interface');
 
-CDP((client) => {
-    client.Debugger.enable();
-    client.Runtime.runIfWaitingForDebugger();
-    client.Debugger.paused(() => {
-        client.Debugger.resume();
+CDP(async(client) => {
+    const {Debugger, Runtime} = client;
+    try {
+        client.Debugger.paused(() => {
+            client.Debugger.resume();
+            client.close();
+        });
+        await client.Runtime.runIfWaitingForDebugger();
+        await client.Debugger.enable();
+    } catch (err) {
+        console.error(err);
+    } finally {
         client.close();
-    });
+    }
 }).on('error', (err) => {
     console.error(err);
 });
