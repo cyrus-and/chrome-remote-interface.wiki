@@ -4,27 +4,19 @@ Navigate to `https://github.com`, log all the requests made by the browser and e
 const CDP = require('chrome-remote-interface');
 
 CDP((client) => {
-    // extract domains
-    const {Network, Page} = client;
-    // setup handlers
-    Network.requestWillBeSent((params) => {
+    client.Network.requestWillBeSent((params) => {
         console.log(params.request.url);
     });
-    Page.loadEventFired(() => {
+    client.Page.loadEventFired(() => {
         client.close();
     });
-    // enable events then start!
-    Promise.all([
-        Network.enable(),
-        Page.enable()
-    ]).then(() => {
-        return Page.navigate({url: 'https://github.com'});
-    }).catch((err) => {
-        console.error(`ERROR: ${err.message}`);
-        client.close();
+    client.Network.enable();
+    client.Page.enable();
+    client.once('ready', () => {
+        client.Page.navigate({url: 'https://github.com'});
     });
 }).on('error', (err) => {
-    console.error('Cannot connect to remote endpoint:', err);
+    console.error(err);
 });
 ```
 
