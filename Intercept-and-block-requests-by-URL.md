@@ -29,7 +29,7 @@ CDP(async (client) => {
         await Network.enable();
         await Page.enable();
         // enable request interception
-        await Network.setRequestInterceptionEnabled({enabled: true});
+        await Network.setRequestInterception({ patterns: [{ urlPattern: '*' }] });
         // disable cache
         await Network.setCacheDisabled({cacheDisabled: true});
         // navigate to URL and wait for termination
