@@ -26,6 +26,8 @@ CDP(async (client) => {
 
 # Take a full page screenshot
 
+Here is a more all inclusive example that takes command line arguments to allow you to change the view port and also includes a full screen option.
+
 ```js
 const CDP = require('chrome-remote-interface');
 const argv = require('minimist')(process.argv.slice(2));
