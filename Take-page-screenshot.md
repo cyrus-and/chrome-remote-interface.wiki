@@ -30,90 +30,62 @@ Here is a more all inclusive example that takes command line arguments to allow 
 
 ```js
 const CDP = require('chrome-remote-interface');
-const argv = require('minimist')(process.argv.slice(2));
 const file = require('fs');
 
-// CLI Args
-const url = argv.url || 'https://www.google.com';
-const format = argv.format === 'jpeg' ? 'jpeg' : 'png';
-const viewportWidth = argv.viewportWidth || 1440;
-const viewportHeight = argv.viewportHeight || 1200;
-const delay = argv.delay || 0;
-const userAgent = argv.userAgent;
-const fullPage = argv.full;
+const url = 'https://www.google.com';
+const format = 'jpeg';
+const viewportWidth = 800;
 
 // Start the Chrome Debugging Protocol
 CDP(async function(client) {
   // Extract used DevTools domains.
-  const {DOM, Emulation, Network, Page, Runtime, Input} = client;
+  const {DOM, Emulation, Network, Page} = client;
 
   // Enable events on domains we are interested in.
   await Page.enable();
   await DOM.enable();
   await Network.enable();
-
-  // If user agent override was specified, pass to Network domain
-  if (userAgent) {
-    await Network.setUserAgentOverride({userAgent});
-  }
-
-  // Set up viewport resolution, etc.
-  var deviceMetrics = {
-    width: viewportWidth,
-    height: viewportHeight,
-    deviceScaleFactor: 1,
-    mobile: false,
-    fitWindow: false,
-  };
-  await Emulation.setDeviceMetricsOverride(deviceMetrics);
-  await Emulation.setVisibleSize({width: viewportWidth, height: viewportHeight});
-
-  // Navigate to target page
-  await Page.navigate({url});
   
-  // Wait for page load event to take screenshot
+  await Page.navigate({url});
+
   Page.loadEventFired(async () => {
-    // If the `full` CLI option was passed, we need to measure the height of
-    // the rendered page and use Emulation.setVisibleSize
-    if (fullPage) {
-      console.log("full page screenshot desired");
-      const {root: {nodeId: documentNodeId}} = await DOM.getDocument();
-      const {nodeId: bodyNodeId} = await DOM.querySelector({
-        selector: 'body',
-        nodeId: documentNodeId,
-      });
-      const {model: {height}} = await DOM.getBoxModel({nodeId: bodyNodeId});
+    // measure the height of the rendered page and use Emulation.setVisibleSize
+    const {root: {nodeId: documentNodeId}} = await DOM.getDocument();
+    const {nodeId: bodyNodeId} = await DOM.querySelector({
+      selector: 'body',
+      nodeId: documentNodeId,
+    });
+    const {model: {height}} = await DOM.getBoxModel({nodeId: bodyNodeId});
 
-      console.log("Set visible size to the height of the dom", height);
+    console.log("Set visible size to the height of the dom", height);
 
-      deviceMetrics = {
-        width: viewportWidth,
-        height: height,
-        deviceScaleFactor: 1,
-        mobile: false,
-        fitWindow: false,
-      };
-      await Emulation.setDeviceMetricsOverride(deviceMetrics);
-      await Emulation.setVisibleSize({width: viewportWidth, height: height});
-    }
+    const deviceMetrics = {
+      width: viewportWidth,
+      height: height,
+      deviceScaleFactor: 1,
+      mobile: false,
+      fitWindow: false,
+    };
+    await Emulation.setDeviceMetricsOverride(deviceMetrics);
+    await Emulation.setVisibleSize({width: viewportWidth, height: height});
 
-    setTimeout(async function() {
-      const screenshot = await Page.captureScreenshot({format});
-      const buffer = new Buffer(screenshot.data, 'base64');
-      file.writeFile('output.png', buffer, 'base64', function(err) {
-        if (err) {
-          console.error(err);
-        } else {
-          console.log('Screenshot saved');
-        }
-        client.close();
-      });
-    }, delay);
+    // get the base64 screenshot.
+    const screenshot = await Page.captureScreenshot({format});
+    
+    // Save the base64 screenshot to binary image file
+    const buffer = new Buffer(screenshot.data, 'base64');
+    file.writeFile('output.png', buffer, 'base64', function(err) {
+      if (err) {
+        console.error(err);
+      } else {
+        console.log('Screenshot saved');
+      }
+      client.close();
+    });
   });
 }).on('error', err => {
   console.error('Cannot connect to browser:', err);
 });
-
 ```
 
 See:
