@@ -1,40 +1,18 @@
-Create a new tab, attach to it (injecting some JavaScript code) and close it.
+Create a new tab, attach to it, load an URL wait for the load event and close it.
 
 ```js
 const CDP = require('chrome-remote-interface');
 
-CDP.New().then((target) => {
-    return CDP({target});
-}).then((client) => {
-    return client.Runtime.evaluate({
-        expression: 'alert("Closing this tab...")'
-    }).then(() => {
-        const id = client.target.id;
-        return CDP.Close({id});
-    });
-}).catch((err) => {
-    console.error(err);
-});
-```
+async function navigateInANewTab(url, host, port) {
+    const target = await CDP.New({host, port});
+    const {Page} = await CDP({host, port, target});
+    await Page.enable();
+    await Page.navigate({url});
+    await Page.loadEventFired();
+    await CDP.Close({id: target.id});
+}
 
-Same example opening a specific URL and specifying host and port:
-
-```js
-const CDP = require('chrome-remote-interface');
-
-const host = '10.10.10.10';
-const port = 9955;
-
-CDP.New({url: 'http://example.com', host, port}).then((target) => {
-    return CDP({target});
-}).then((client) => {
-    return client.Runtime.evaluate({
-        expression: 'alert("Closing this tab...")'
-    }).then(() => {
-        const id = client.target.id;
-        return CDP.Close({id, host, port});
-    });
-}).catch((err) => {
-    console.error(err);
-});
+navigateInANewTab('https://github.com'
+                  /* optional host */
+                  /* optional port */);
 ```
