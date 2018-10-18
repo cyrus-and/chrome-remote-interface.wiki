@@ -6,9 +6,10 @@ The main [example][1] but using the brand new `async`/`await` primitives (since 
 const CDP = require('chrome-remote-interface');
 
 async function example() {
+    let client;
     try {
         // connect to endpoint
-        let client = await CDP();
+        client = await CDP();
         // extract domains
         const {Network, Page} = client;
         // setup handlers
