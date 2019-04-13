@@ -8,7 +8,9 @@ All the available recipes will appear in the sidebar.
 
 # Recipes format
 
-Each recipe must be placed in a separate Markdown file identified by a meaningful title and must adhere to a common format:
+Each recipe must be placed in a separate Markdown file identified by a meaningful title.
+
+Code recipes must adhere to a common format:
 
 <pre>
 {description}
