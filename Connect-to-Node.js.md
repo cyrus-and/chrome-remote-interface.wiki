@@ -1,4 +1,4 @@
-Run Node.js with `node --inspect=9222 --debug-brk script.js` in order to be able to inspect the runtime. Some preliminary setup is needed in order to make it work, the following recipe shows a minimal example (without error checking) that simply resumes the script execution.
+Run Node.js with `node --inspect-brk=9222 script.js` in order to be able to inspect the runtime. Some preliminary setup is needed in order to make it work, the following recipe shows a minimal example (without error checking) that simply resumes the script execution.
 
 **Note:** this is an experimental Node.js feature, things may change.
 
