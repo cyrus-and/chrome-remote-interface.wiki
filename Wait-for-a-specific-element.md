@@ -14,7 +14,7 @@ async function nodeAppears(client, selector) {
                     nodes.push(...mutation.addedNodes);
                 });
                 // fulfills if at least one node matches the selector
-                if (nodes.find((node) => node.matches && node.matches(selector))) {
+                if (nodes.find((node) => node instanceof Element && node.matches(selector))) {
                     observer.disconnect();
                     fulfill();
                 }
