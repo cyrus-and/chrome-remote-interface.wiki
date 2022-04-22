@@ -4,7 +4,7 @@ Chrome DevTools uses the CDP under the hood, if you plan to implement some DevTo
 
     google-chrome --remote-debugging-port=9222 --headless
 
-2. Start regular Chrome and navigate to http://localhost:9222/
+2. Start regular Chrome and navigate to http://localhost:9222/devtools/inspector.html
 
 3. Select "about:blank".
 
